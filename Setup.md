@@ -143,3 +143,10 @@ Now you can start your modom.io instance by calling the following command from t
 ```
 This starts the containers for the graph database and the modom.io instance and should show some basic information about the license. The following steps show the user creation process.
 
+## Start over
+If you want to clean everything and start over, you need to delete these files from the store volume:
+- virtuoso.db
+- virtuoso.lck
+- virtuoso.trx
+- virtuoso-temp.db
+
