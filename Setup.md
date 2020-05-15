@@ -15,11 +15,36 @@ A preconfigured docker compose file for an installation using a virtuoso store.
 As modom.io is still in development the access to the dockerhub repository is restricted. 
 _Please contact Semiodesk if you haven’t been given the rights to pull the image._
 
-## Preparations
+# Preparations
 As you can see in the docker compose file, only one container is necessary for the main app. The second container is a graph database that used to store user data. This guide uses the open source version OpenLink’s Virtuoso for this. Other stores should also possible but were not tested.
 In total two directories for two volumes are necessary.
 One volume is necessary to supply the main app with the configuration and license data. The other one contains the data from Virtuoso. The volumes can be configured directly in the docker_compose.yml file, but they need to be created on the host machine.
 In Figure 1 you can see an example how the directories can be set up.  The following listing shows an example how the docker-compose.yml would look like if the directories are stored in /var/opt/modom. 
+
+```yml
+version: '3.4'
+
+services:
+  modom-io:
+    image: "semiodesk/modom-op:latest"
+    ports:
+        - "80:80"
+    volumes:
+        - /var/opt/modom/settings:/app/config
+    depends_on:
+        - store
+    entrypoint: ["./wait-for-it.sh", "store:1111", "--", "dotnet", "modom-io.dll"]
+
+  store:
+      image: "tenforce/virtuoso:latest"
+      environment:
+          DBA_PASSWORD: "dba" # Change to something more secure if you want.
+          SPARQL_UPDATE: "true"
+          DEFAULT_GRAPH: "http://modom.io/users"
+      volumes:
+          - -/var/opt/modom/store-data:/data
+
+```
 
 ## Setting the license
 The license file must be placed in the configuration volume. No further steps are necessary.
@@ -66,8 +91,7 @@ Example: https://my-modom-instance.
 NOTE: set the port you configured in the port mapping in the docker-compose.yml
 
 **SetupEnabled**  
-Set this to true to enable a page where you can create a new Admin user. 
-NOTE: This process is currently unstable and not described in this document. 
+Set this to true to enable a page where you can create a new Admin user. This should be done once when the system is installed for the first time. 
 
 
 ### Store
@@ -111,3 +135,11 @@ Password used to authenticate at the mail server.
 The name given as sender of the email.
 **FromAddress**  
 The email address sending the email.
+
+# Starting 
+Now you can start your modom.io instance by calling the following command from the directory where youre docker-compose.yml file is located.
+```shell
+> docker-compose up
+```
+This starts the containers for the graph database and the modom.io instance and should show some basic information about the license. The following steps show the user creation process.
+
