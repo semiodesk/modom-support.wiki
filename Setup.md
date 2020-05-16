@@ -160,3 +160,6 @@ If you want to clean everything and start over, you need to delete all files oth
 - virtuoso.ini
 - clean-logs.sh
 
+## Update
+To update to the latest version, use `docker-compose pull` in the directory where the docker-compose.yml file is located.
+
