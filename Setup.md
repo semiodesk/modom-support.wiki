@@ -66,6 +66,7 @@ The license file must be placed in the configuration volume. No further steps ar
       "ClientId": "",
       "ClientSecret": "",
       "Endpoint": "https://api.github.com",
+      "BackendEndpoint": "https://api.github.com", 
       "AccessTokenEndpoint": "https://github.com/login/oauth/access_token",
       "AuthorizeEndpoint": "https://github.com/login/oauth/authorize",
       "IgnoreCertificate": false
@@ -110,7 +111,8 @@ The model where the users should be stored. This needs to be an URI.
 This section configures external resources that are used.
 **Github**  
 This needs a _ClientId_ and _ClientSecret_ of a valid [Github OAUTH app](https://developer.github.com/apps/building-oauth-apps/creating-an-oauth-app/). Further options might be necessary:  
-_Endpoint:_ (string)  
+_Endpoint:_ (string)  The endpoint where github can be accessed
+_BackendEndpoint:_ (string) Optinal, use if the endpoint differs between backend and frontend (host and client).
 _AccessTokenEndpoint:_ (string)  
 _AuthorizeEndpoint:_ (string)  
 _IgnoreCertificate:_ (boolean)  
